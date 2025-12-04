@@ -12,21 +12,18 @@ namespace Step1
     {
         public static IEnumerable<T> GetNumbersByGeneric<T>(IEnumerable<T> numbers, IsMatch<T> filter)
         {
-            if (numbers is null)
-                return new List<T>();
+            if (numbers == null)
+                yield break;
 
-            return numbers.Where(x => filter(x)).ToList();
-
-        }
-
-        public static object GetNumbersByObject(object obj, IsMatch<int> filter)
-        {
-            if (obj is IEnumerable<int> numbers)
-            {
-                return numbers.Where(x => filter(x)).ToList();
+            foreach (T number in numbers) {
+                if (filter(number))
+                {
+                    yield return number;
+                }
             }
-            return new List<int>();
+
         }
+
     }
 
 }
