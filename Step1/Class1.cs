@@ -15,5 +15,19 @@ namespace Step1
 
             return numbers.Where(x => x > 5).ToList();
         }
+        public static List<int> GetBiggerThanFive(int[] numbers)
+        {
+            if (numbers is null)
+                return new List<int>();
+
+            return numbers.Where(x => x > 5).ToList();
+        }
+        public static List<int> GetBiggerThanFive(IEnumerable<int> numbers)
+        {
+            if (numbers is null)
+                return new List<int>();
+
+            return numbers.Where(x => x > 5).ToList();
+        }
     }
 }
