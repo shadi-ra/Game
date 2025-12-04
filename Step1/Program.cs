@@ -14,7 +14,7 @@ namespace Step1
             IEnumerable<int> lst = new List<int> { 10, 45, 1, 8, 2, 15, 4, 20, 30,3, 0, 6 };
 
 
-            foreach (var item in Class1.GetNumbersByGeneric(lst, GetBiggerThan10AndEven))
+            foreach (var item in lst.GetNumbersByGeneric(GetBiggerThan10AndEven))
             {
                 Console.WriteLine(item);
             }

@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 namespace Step1
 {
     public delegate bool IsMatch <T>(T number);
-    public class Class1
+    public static class Numbers
     {
-        public static IEnumerable<T> GetNumbersByGeneric<T>(IEnumerable<T> numbers, IsMatch<T> filter)
+        public static IEnumerable<T> GetNumbersByGeneric<T>(this IEnumerable<T> numbers, IsMatch<T> filter)
         {
             if (numbers == null)
                 yield break;
