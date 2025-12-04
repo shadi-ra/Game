@@ -13,14 +13,14 @@ namespace Step1
         {
             IEnumerable<int> lst = new List<int> { 10, 45, 1, 8, 2, 15, 4, 20, 30,3, 0, 6 };
 
-            INumberFilter filter = new EvenAndGreaterThan10Filter();
 
-            foreach (var item in Class1.GetNumbers(lst, filter))
+            foreach (var item in Class1.GetNumbers(lst, GetBiggerThan10AndEven))
             {
                 Console.WriteLine(item);
             }
 
 
         }
+        private static bool GetBiggerThan10AndEven(int number) => number > 10 && number%2 ==0 ? true : false;
     }
 }
